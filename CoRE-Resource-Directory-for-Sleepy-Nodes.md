@@ -1,0 +1,1 @@
+Here we describe an extension of [CoRE Resource Directory](https://tools.ietf.org/html/draft-ietf-core-resource-directory) web interface.
