@@ -16,11 +16,7 @@ The discovery interface of RD-CACHE is the same as for the original RD, but the 
 
 ## Registration
 
-RD-CACHE extends the registration interface of RD in two ways. 
-
-Firstly, in the absence of `con` variable the scheme of protocol, IP address and port of RD-CACHE MUST be assumed.
-
-Secondly, the success response, in addition to `Location` header, MUST include `Link` header referring to the cache interface, described later. Example:
+RD-CACHE extends the registration interface of RD in two ways. Firstly, in the absence of `con` variable the scheme of protocol, IP address and port of RD-CACHE MUST be assumed. Secondly, the success response, in addition to `Location` header, MUST include `Link` header referring to the cache interface, described later. Example:
 
 ```
 Req: POST coap://rd.example.com/rd?ep=node1
