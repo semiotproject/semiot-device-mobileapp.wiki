@@ -8,9 +8,11 @@ Here we describe an extension of [CoRE Resource Directory](https://tools.ietf.or
 
 # Resource Directory Function Set
 
+RD-CACHE extends the RD Function Set at the discovery, registration, registration update interfaces. And also specifies the cache interface.
+
 ## Discovery
 
-The discovery interface of RD-CACHE is the same as for the original RD, but the Resource Type (rt) of the directory must be `core.rd-cache`.
+The discovery interface of RD-CACHE is the same as for the original RD, but the Resource Type (`rt`) of the directory must be `core.rd-cache`.
 
 ## Registration
 
@@ -28,8 +30,12 @@ Req: POST coap://rd.example.com/rd?ep=node1
 ```
 Relation type of the link (i.e. `http://w3id.org/semiot/coap/rd-cache`) says that this link referring to the cache interface of RD-CACHE.
 
+## Registration Update
+
+The success response MUST include the link header referring to the cache interface similarly to the registration interface.
+
 ## Cache
 
-The cache interface is needed to serve as a mirror of a SN. SN SHOULD issue POST requests to the interface to cache its responses.
+The cache interface is needed to serve as a mirror of a SN. SN SHOULD issue `POST` requests to the interface to cache its responses to `GET` requests from clients. 
 
 # RD Lookup Function Set
