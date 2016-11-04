@@ -1,4 +1,4 @@
-Here we describe an extension of [CoRE Resource Directory](https://tools.ietf.org/html/draft-ietf-core-resource-directory) web interface to support caching CoAP responses of sleepy nodes.
+Here we describe an extension of [CoRE Resource Directory](https://tools.ietf.org/html/draft-ietf-core-resource-directory) web interface to support caching CoAP responses of sleepy nodes. This specification doesn't change the original specification, but extend it in a backward-compatible way.
 
 ## Terminology
 
@@ -8,10 +8,24 @@ Here we describe an extension of [CoRE Resource Directory](https://tools.ietf.or
 
 ## Discovery
 
-The discovery interface of RD-CACHE is the same as the original RD, but the Resource Type (rt) of the directory must be `core.rd-cache`.
+The discovery interface of RD-CACHE is the same as for the original RD, but the Resource Type (rt) of the directory must be `core.rd-cache`.
 
 ## Registration
 
+RD-CACHE extends the registration interface of RD. The success response in addition to `Location` header MUST include `Link` header referring to the cache interface, described later. Example:
 
+```
+Req: POST coap://rd.example.com/rd?ep=node1
+   Content-Format: 40
+   Payload:
+   </sensors/temp>;ct=41;rt="temperature-c";if="sensor",
+   </sensors/light>;ct=41;rt="light-lux";if="sensor"
 
-## Cache responses
+   Res: 2.01 Created
+   Location: /rd/4521
+   Link: </rd-cache/4521>; rel="http://w3id.org/semiot/coap/rd-cache";
+```
+Relation type of the link (i.e. `http://w3id.org/semiot/coap/rd-cache`) says that this link referring to the cache interface of RD-CACHE.
+
+## Cache Interface
+
