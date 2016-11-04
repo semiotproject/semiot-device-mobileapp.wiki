@@ -69,3 +69,5 @@ Res: 2.04 Changed
 RD-CACHE MUST record the payload and all the headers of the request to repeat them on `GET` requests from clients.
 
 # RD Lookup Function Set
+
+RD-CACHE doesn't extend the lookup interface, but the idea is that instead of returning the links to an SN RD-CACHE will return links to the cache interface.
