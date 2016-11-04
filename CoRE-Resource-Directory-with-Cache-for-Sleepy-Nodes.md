@@ -16,7 +16,11 @@ The discovery interface of RD-CACHE is the same as for the original RD, but the 
 
 ## Registration
 
-RD-CACHE extends the registration interface of RD. The success response, in addition to `Location` header, MUST include `Link` header referring to the cache interface, described later. Example:
+RD-CACHE extends the registration interface of RD in two ways. 
+
+Firstly, in the absence of `con` variable the scheme of protocol, IP address and port of RD-CACHE MUST be assumed.
+
+Secondly, the success response, in addition to `Location` header, MUST include `Link` header referring to the cache interface, described later. Example:
 
 ```
 Req: POST coap://rd.example.com/rd?ep=node1
@@ -36,6 +40,36 @@ The success response MUST include the link header referring to the cache interfa
 
 ## Cache
 
-The cache interface is needed to serve as a mirror of a SN. SN SHOULD issue `POST` requests to the interface to cache its responses to `GET` requests from clients. 
+The cache interface is needed to serve as a mirror of a SN. SN SHOULD issue `POST` requests to the interface to cache its responses to `GET` requests from clients.
+
+The cache interface is specified as follows:
+
+Interaction: SN -> RD-CACHE
+
+Method: `POST`
+
+URI Template: `/{+cache-location}{+cache-path}`
+
+URI Template Variables:
+* `+cache-location` := This is the `Link` target URI returned by RD-CACHE as a result of a successful earlier registration.
+* `+cache-path` := a path on SN whose response to a `GET` request should be cached. If the path on RD-CACHE doesn't exist then it should be created.
+
+Content-Format: any (optional)
+
+The following response codes are defined for this interface:
+
+Success: 2.04 "Changed" or 204 "No Content" if the cache was successfully written.
+
+The following example shows an SN creating or updating at RD-CACHE the cache of the response to a GET request:
+```
+Req: POST /rd-cache/temp
+Payload:
+  {"value": 24.1, "unit": "CEL"}
+```
+```
+Res: 2.04 Changed
+```
+
+RD-CACHE MUST record the payload and all the headers of the request to repeat them on `GET` requests from clients.
 
 # RD Lookup Function Set
