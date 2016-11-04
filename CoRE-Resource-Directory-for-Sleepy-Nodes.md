@@ -12,7 +12,7 @@ The discovery interface of RD-CACHE is the same as for the original RD, but the 
 
 ## Registration
 
-RD-CACHE extends the registration interface of RD. The success response in addition to `Location` header MUST include `Link` header referring to the cache interface, described later. Example:
+RD-CACHE extends the registration interface of RD. The success response, in addition to `Location` header, MUST include `Link` header referring to the cache interface, described later. Example:
 
 ```
 Req: POST coap://rd.example.com/rd?ep=node1
