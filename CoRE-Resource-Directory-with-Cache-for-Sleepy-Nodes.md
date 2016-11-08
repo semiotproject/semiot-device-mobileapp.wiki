@@ -22,7 +22,8 @@ RD-CACHE extends the registration interface of RD in two ways. Firstly, in the a
 Req: POST coap://rd.example.com/rd?ep=node1
    Content-Format: 40
    Payload:
-   </sensors/temp>;ct=41;rt="temperature-c";if="sensor"
+   </>,
+   </temp>;rt="temperature"
 
    Res: 2.01 Created
    Location: /rd/4521
@@ -58,7 +59,7 @@ Success: 2.04 "Changed" or 204 "No Content" if the cache was successfully writte
 
 The following example shows an SN creating or updating at RD-CACHE the cache of the response to a GET request:
 ```
-Req: POST /rd-cache/temp
+Req: POST /rd-cache/4521/temp
 Payload:
   {"value": 24.1, "unit": "CEL"}
 ```
