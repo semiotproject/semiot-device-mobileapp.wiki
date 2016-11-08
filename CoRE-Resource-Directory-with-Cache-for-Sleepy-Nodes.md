@@ -72,3 +72,8 @@ RD-CACHE MUST record the payload and all the headers of the request to repeat th
 # RD Lookup Function Set
 
 RD-CACHE doesn't extend the lookup interface, but the idea is that instead of returning the links to an SN RD-CACHE will return links to the cache interface.
+
+# TODO:
+
+* Describe the way lifetime variable is used in RD-CACHE
+* Describe a short-hand number for Link header
