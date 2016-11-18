@@ -16,7 +16,7 @@ The discovery interface of RD-CACHE is the same as for the original RD, but the 
 
 ## Registration
 
-RD-CACHE extends the registration interface of RD in two ways. Firstly, in the absence of `con` variable the scheme of protocol, IP address and port of RD-CACHE MUST be assumed. Secondly, the success response, in addition to `Location` header, MUST include `Link` header (custom option number `41`) referring to the cache interface, described later. Example:
+RD-CACHE extends the registration interface of RD in two ways. Firstly, in the absence of `con` variable the scheme of protocol, IP address and port of RD-CACHE MUST be assumed. Secondly, the success response, in addition to `Location` option (8), MUST include `Link` option (custom option number `41`) referring to the cache interface, described later. Example:
 
 ```
 Req: POST coap://rd.example.com/rd?ep=node1
@@ -33,7 +33,7 @@ Relation type of the link (i.e. `http://w3id.org/semiot/coap/rd-cache`) says tha
 
 ## Registration Update
 
-The success response MUST include the link header referring to the cache interface similarly to the registration interface.
+The success response MUST include the link option (41) referring to the cache interface similarly to the registration interface.
 
 ## Cache
 
@@ -67,7 +67,7 @@ Payload:
 Res: 2.04 Changed
 ```
 
-RD-CACHE MUST record the payload and all the headers of the request to repeat them on `GET` requests from clients.
+RD-CACHE MUST record the payload and all the options of the request to repeat them on `GET` requests from clients.
 
 # RD Lookup Function Set
 
@@ -76,4 +76,4 @@ RD-CACHE doesn't extend the lookup interface, but the idea is that instead of re
 # TODO:
 
 * Describe the way lifetime variable is used in RD-CACHE
-* Describe a short-hand number for Link header
+* Describe a short-hand number for Link option (41)
